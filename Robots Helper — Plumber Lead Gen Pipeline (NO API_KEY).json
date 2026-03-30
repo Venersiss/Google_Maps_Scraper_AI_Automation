@@ -1,0 +1,647 @@
+{
+  "name": "Robots Helper — Plumber Lead Gen Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "137956ea-0e79-4624-b0f5-e40e2f3e0978",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ae3238a1-6c22-43a4-ac0d-8817501f6f07",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c20a2f09-be22-4cfc-9fab-d53b5689b602",
+              "leftValue": "={{ $json.reviewsCount }}",
+              "rightValue": 5,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "4a2b0065-3be4-4724-9af8-2c80c26400c6",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "title",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        624,
+        -96
+      ],
+      "id": "2e3b2126-8eb9-4f7d-a5b5-10ac37e94df4",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ddf51225-689d-44a9-acf7-aa85b99f89cf",
+              "leftValue": "={{ $json.phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "620f9ed5-d15d-4f9a-9020-01d4717ed97b",
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "fde9d109-58e1-4929-bf39-d117a26ce0fd",
+              "leftValue": "={{ $json.address }}",
+              "rightValue": ", , ",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        832,
+        -96
+      ],
+      "id": "f477edfd-c017-460f-b0cc-3c75cc85346d",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "74dbb504-d24c-4ba3-9d59-96b28aadf32c",
+              "name": "businessName",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "906fdd68-a3bd-4ba7-9eaf-3c6fd4d00b04",
+              "name": "address",
+              "value": "={{ $json.street }}, {{ $json.city }}, {{ $json.state }}",
+              "type": "string"
+            },
+            {
+              "id": "4df3819f-8b29-4642-a31e-49661401a3e9",
+              "name": "phone",
+              "value": "={{ $json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "1e424687-4b43-4435-bcc7-7e596e95ed0c",
+              "name": "website",
+              "value": "={{ $json.website }}",
+              "type": "string"
+            },
+            {
+              "id": "81c3b113-0294-44af-b722-402fd0fc4134",
+              "name": "rating",
+              "value": "={{ $json.totalScore }}",
+              "type": "string"
+            },
+            {
+              "id": "8458a116-04fd-42f9-a998-5a778cb36b51",
+              "name": "reviewsCount",
+              "value": "={{ $json.reviewsCount }}",
+              "type": "string"
+            },
+            {
+              "id": "ba1576a8-884c-4c25-b1f2-7a30a6051cb7",
+              "name": "reviews",
+              "value": "={{ $json.reviews }}",
+              "type": "string"
+            },
+            {
+              "id": "cf732f20-5239-4ac7-9fc4-78e89c15ad5e",
+              "name": "categories",
+              "value": "={{ $json.categories }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        -192
+      ],
+      "id": "f6787a7b-acbc-4b96-bccc-6a8dd1e4b0ac",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.website }}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          },
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1248,
+        -192
+      ],
+      "id": "5a187412-96bc-45b7-acab-6e5748a49159",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const htmlItems = $input.all();\nconst businessItems = $('Edit Fields').all();\nconst results = [];\n\nfor (let i = 0; i < htmlItems.length; i++) {\n  const html = htmlItems[i].json.data || htmlItems[i].json.body || '';\n  const biz = businessItems[i]?.json || {};\n\n  // Extract emails using regex\n  const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/g;\n  const foundEmails = html.match(emailRegex) || [];\n\n  // Filter out junk emails\n  const cleanEmails = foundEmails.filter(email =>\n    !email.includes('example.com') &&\n    !email.includes('wixpress') &&\n    !email.includes('sentry') &&\n    !email.includes('.png') &&\n    !email.includes('.jpg') &&\n    !email.endsWith('.webp')\n  );\n\n  const uniqueEmails = [...new Set(cleanEmails)];\n  const email = uniqueEmails[0] || '';\n\n  results.push({\n    json: {\n      businessName: biz.businessName || '',\n      address: biz.address || '',\n      phone: biz.phone || '',\n      website: biz.website || '',\n      rating: biz.rating || '',\n      reviewsCount: biz.reviewsCount || '',\n      reviews: biz.reviews || '',\n      categories: biz.categories || '',\n      email: email\n    }\n  });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        -192
+      ],
+      "id": "e73cd3c3-8e77-4202-838e-130c0f40b26b",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1aadf01e-2076-41a1-bedc-dd4b35f8a637",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "3c492d9b-d644-4b39-80a1-bf311ab484ca",
+              "leftValue": "={{ $json.address }}",
+              "rightValue": ", , ",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1664,
+        -192
+      ],
+      "id": "60cb8f2e-3a3e-4797-94e3-968594c8cf7c",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "url": "=",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1872,
+        -288
+      ],
+      "id": "8e042921-0f48-4a11-afd3-41cf0e1936e9",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const verifyItems = $input.all();\nconst bizItems = $('If2').all();\nconst results = [];\n\nfor (let i = 0; i < verifyItems.length; i++) {\n  const verify = verifyItems[i].json;\n  const biz = bizItems[i]?.json || {};\n\n  results.push({\n    json: {\n      businessName: biz.businessName || '',\n      address: biz.address || '',\n      phone: biz.phone || '',\n      website: biz.website || '',\n      rating: biz.rating || '',\n      reviewsCount: biz.reviewsCount || '',\n      reviews: biz.reviews || '',\n      categories: biz.categories || '',\n      email: biz.email || '',\n      emailStatus: verify.result || 'unknown'\n    }\n  });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        -288
+      ],
+      "id": "ea6b65bd-f93c-4e69-9557-579c0bab5a23",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2fb2b1dd-31ef-4d5b-94b1-c678ac996960",
+              "leftValue": "={{ $json.emailStatus }}",
+              "rightValue": "ok",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "bbba2d05-6377-4c45-975a-17b8ae03f125",
+              "leftValue": "={{ $json.emailStatus }}",
+              "rightValue": "catch_all",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2288,
+        -288
+      ],
+      "id": "404fe85f-3d2e-49d0-8a67-cde053ff639a",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  await new Promise(resolve => setTimeout(resolve, 3000));\n  const biz = item.json;\n  \n  const reviewText = typeof biz.reviews === 'string' \n    ? biz.reviews.substring(0, 3000) \n    : JSON.stringify(biz.reviews).substring(0, 3000);\n\n  try {\n    const data = await this.helpers.httpRequest({\n      method: 'POST',\n      url: 'https://api.groq.com/openai/v1/chat/completions',\n      headers: {\n       'Authorization': 'Bearer API_KEY',\n        'Content-Type': 'application/json'\n      },\n      body: {\n        model: 'llama-3.3-70b-versatile',\n        max_tokens: 500,\n        messages: [\n          {\n            role: 'system',\n            content: 'You are a professional SEO content writer for a business directory. You will be given a business name, category, location, rating, and real customer reviews. Output EXACTLY this format:\\n\\nSEO_DESCRIPTION: [2-3 sentence SEO description based on business type, services, and review insights]\\n\\nREVIEW_SUMMARY: [2-3 sentence summary of customer reviews highlighting common praise and complaints if any]'\n          },\n          {\n            role: 'user',\n            content: 'Business: ' + biz.businessName + '\\nCategory: ' + biz.categories + '\\nAddress: ' + biz.address + '\\nRating: ' + biz.rating + ' stars (' + biz.reviewsCount + ' reviews)\\n\\nCustomer Reviews:\\n' + reviewText\n          }\n        ]\n      },\n      json: true\n    });\n\n    const aiText = data?.choices?.[0]?.message?.content || '';\n\n    let seoDescription = '';\n    let reviewSummary = '';\n\n    const seoMatch = aiText.match(/SEO_DESCRIPTION:\\s*([\\s\\S]*?)(?=REVIEW_SUMMARY:|$)/i);\n    const reviewMatch = aiText.match(/REVIEW_SUMMARY:\\s*([\\s\\S]*?)$/i);\n\n    if (seoMatch) seoDescription = seoMatch[1].trim();\n    if (reviewMatch) reviewSummary = reviewMatch[1].trim();\n\n    results.push({\n      json: {\n        businessName: biz.businessName,\n        address: biz.address,\n        phone: biz.phone,\n        website: biz.website,\n        email: biz.email,\n        rating: biz.rating,\n        seoDescription: seoDescription,\n        reviewSummary: reviewSummary\n      }\n    });\n  } catch (error) {\n    results.push({\n      json: {\n        businessName: biz.businessName,\n        address: biz.address,\n        phone: biz.phone,\n        website: biz.website,\n        email: biz.email,\n        rating: biz.rating,\n        seoDescription: 'ERROR: ' + error.message,\n        reviewSummary: ''\n      }\n    });\n  }\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2496,
+        -384
+      ],
+      "id": "2ebf1703-4724-4f27-b34c-d39f6d942a78",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "13iKjtGkia3rv91fNv3F71qaDefXyJg1ptFBiGOEyt2M",
+          "mode": "list",
+          "cachedResultName": "Verified Plumber Leads — San Diego",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13iKjtGkia3rv91fNv3F71qaDefXyJg1ptFBiGOEyt2M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1091936290,
+          "mode": "list",
+          "cachedResultName": "Final Output",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13iKjtGkia3rv91fNv3F71qaDefXyJg1ptFBiGOEyt2M/edit#gid=1091936290"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Business Name": "={{ $json.businessName }}",
+            "Address": "={{ $json.address }}",
+            "Phone": "={{ $json.phone }}",
+            "Website": "={{ $json.website }}",
+            "Email": "={{ $json.email }}",
+            "Rating": "={{ $json.rating }}",
+            "SEO Description": "={{ $json.seoDescription }}",
+            "Review Summary": "={{ $json.reviewSummary }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "SEO Description",
+              "displayName": "SEO Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Review Summary",
+              "displayName": "Review Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2672,
+        -400
+      ],
+      "id": "677a76dd-50b6-47f5-89b4-3ed4811c825d",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "N7cE3qoD6lQzBdlW",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "97fcf9b1-6e26-4c87-8191-40c34e7baba0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e90d9e9dcfce2d9f5de37b7e774775d67297c29b21e5540ecab5e367dd5e83eb"
+  },
+  "id": "p258ykoDRiOHSdfc",
+  "tags": []
+}
